@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#5b6cf0">
+  <title>Study Planner</title>
+  <!-- Apply the saved theme before anything is drawn, so dark mode never flashes white -->
+  <script>try{var t=JSON.parse(localStorage.getItem('sp.settings')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Inter font (free). If you're offline the phone's normal font is used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view" class="view"></main>
+
+    <!-- Small AI button + big "+" button, visible on every screen -->
+    <button id="aiFab" class="fab" data-act="ai" aria-label="Open AI assistant">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg>
+    </button>
+    <button id="fab" class="fab" data-act="add" aria-label="Add task">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <!-- Chat message box (only visible on the AI Chat screen) -->
+    <form id="composer" class="composer" autocomplete="off" hidden>
+      <input id="chatInput" class="inp" type="text" enterkeyhint="send" placeholder="Ask about your schoolwork…" aria-label="Message">
+      <button class="send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <!-- Bottom tab bar -->
+    <nav id="tabs" aria-label="Main">
+      <button class="tab" data-act="tab" data-tab="today">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>Today</button>
+      <button class="tab" data-act="tab" data-tab="calendar">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button>
+      <button class="tab" data-act="tab" data-tab="subjects">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 18H20"/></svg>Subjects</button>
+      <button class="tab" data-act="tab" data-tab="ai">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4A8 8 0 1120 12z"/></svg>AI Chat</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
